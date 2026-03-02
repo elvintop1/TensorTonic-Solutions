@@ -1,15 +1,24 @@
 def linear_layer_forward(X, W, b):
-    """
-    Compute the forward pass of a linear (fully connected) layer.
-    """
-    # Write code here
-    # 1. Convert inputs to NumPy arrays to safely perform the math
-    X_arr = np.asarray(X)
-    W_arr = np.asarray(W)
-    b_arr = np.asarray(b)
+    # Determine the dimensions of our matrices
+    N = len(X)          # Number of examples (batch size)
+    D_in = len(X[0])    # Input dimension (number of features per example)
+    D_out = len(W[0])   # Output dimension (number of neurons in this layer)
     
-    # 2. Perform the matrix multiplication and bias addition
-    Z_arr = X_arr @ W_arr + b_arr
+    # Initialize the output matrix Z with zeros
+    # It will have N rows and D_out columns
+    Z = [[0.0 for _ in range(D_out)] for _ in range(N)]
     
-    # 3. Convert the resulting array back to a Python list and return it
-    return Z_arr.tolist()
+    # 1. Loop over every example in the batch (Rows of X)
+    for i in range(N):
+        # 2. Loop over every neuron/output dimension (Columns of W)
+        for j in range(D_out):
+            
+            # 3. Compute the dot product of X's row 'i' and W's column 'j'
+            dot_product = 0.0
+            for k in range(D_in):
+                dot_product += X[i][k] * W[k][j]
+            
+            # 4. Add the bias for this specific output neuron and store it
+            Z[i][j] = dot_product + b[j]
+            
+    return Z
